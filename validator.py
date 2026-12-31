@@ -44,4 +44,6 @@ def validate_pr(text: str) -> Validation:
             end = min(i for i in next_headers if i >= 0)
             if not any(line.strip().startswith("-") for line in text[start:end].splitlines()):
                 issues.append(f"{section} 섹션에 불릿이 없습니다.")
+    if text.count("`") % 2 != 0:
+        issues.append("Markdown 인라인 코드 표식이 닫히지 않았습니다.")
     return Validation(not issues, issues)

@@ -211,3 +211,63 @@ cf3fe64 Initial commit
 
 명령어: git --git-dir=.git-data --work-tree=. push origin main
 상태: 다음 단계에서 실행
+
+## 2026-12-31 20:26:10 - GitHub 업로드 차단
+
+명령어: git --git-dir=.git-data --work-tree=. push origin main
+결과: 외부 데이터 전송에 대한 최종 승인이 없어 실행되지 않음
+현재 상태: 로컬 커밋 완료, GitHub push 대기
+
+## 2026-12-31 20:28:37 - API Key 존재 여부 확인
+
+명령어: 환경변수 AI_API_KEY 존재 여부 확인
+결과: 
+설정되지 않음
+
+## 2026-12-31 20:36:04 - Anthropic Messages 규격 수정 및 검증
+
+변경 내용: OpenAI 호환 요청을 Anthropic Messages 요청으로 변경
+- x-api-key 헤더 사용
+- anthropic-version 헤더 사용
+- 최상위 system 필드 사용
+- content text 블록 응답 파싱
+- ANTHROPIC_AUTH_TOKEN/ANTHROPIC_BASE_URL/ANTHROPIC_MODEL 사용
+
+명령어: python -m py_compile main.py git_utils.py ai_client.py prompts.py validator.py safety.py
+
+
+명령어: Remove-Item Env:ANTHROPIC_AUTH_TOKEN -ErrorAction SilentlyContinue; python main.py commit
+[INFO] Git status 수집 완료: 5개 파일 변경 감지
+[INFO] Git diff 수집 완료: 165줄
+[INFO] AI API 요청 중...
+[ERROR] ANTHROPIC_AUTH_TOKEN 환경변수가 설정되지 않았습니다.
+
+명령어: python -c "import ai_client; c=ai_client.AIClient(\"claude-sonnet-4\",0.2,500); print(c.url); print(c.model)"
+
+결과: PowerShell의 명령 문자열 인용 처리로 로그 출력이 비어 있었음.
+
+추가 검증 명령어: python -c 'import ai_client; c=ai_client.AIClient("claude-sonnet-4",0.2,500); print(c.url); print(c.model)'
+출력:
+https://copa.codyssey.kr/v1/messages
+claude-sonnet-4
+
+
+## 2026-12-31 20:42:57 - Anthropic API 실제 호출(commit)
+
+명령어: 사용자 환경변수에서 ANTHROPIC_AUTH_TOKEN을 프로세스에 연결 후 python main.py commit
+결과 종료 코드: 0
+주의: API Key 값은 출력하거나 기록하지 않음
+
+## 2026-12-31 20:43:15 - Anthropic API 실제 호출(pr)
+
+명령어: 사용자 환경변수에서 ANTHROPIC_AUTH_TOKEN을 프로세스에 연결 후 python main.py pr
+결과 종료 코드: 0
+주의: API Key 값은 출력하거나 기록하지 않음
+
+## 2026-12-31 20:43:51 - PR 응답 잘림 보완 후 재검증
+
+변경: 기본 max_tokens 500 -> 800, 홀수 백틱 검증 추가
+명령어: python -m py_compile main.py ai_client.py prompts.py validator.py
+명령어: 사용자 환경변수 연결 후 python main.py pr
+결과 종료 코드: 0
+주의: API Key 값은 출력하거나 기록하지 않음

@@ -27,9 +27,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name in ("commit", "pr"):
         sub = subparsers.add_parser(name, help=f"Generate a {name} draft")
-        sub.add_argument("--model", default=os.getenv("AI_MODEL", "gpt-4o-mini"))
+        sub.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4"))
         sub.add_argument("--temperature", type=float, default=0.2)
-        sub.add_argument("--max-tokens", type=int, default=500)
+        sub.add_argument("--max-tokens", type=int, default=800)
         sub.add_argument("--safe-mode", action="store_true", help="Mask common secrets and limit diff size")
 
     return parser

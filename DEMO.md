@@ -27,10 +27,12 @@ python main.py commit
 
 ## 3. API Key 설정 후 커밋 메시지 생성
 
-PowerShell에서 API Key를 설정합니다.
+PowerShell에서 Codyssey virtual-key를 설정합니다.
 
 ```powershell
-$env:AI_API_KEY="YOUR_KEY"
+$env:ANTHROPIC_AUTH_TOKEN="YOUR_VIRTUAL_KEY"
+$env:ANTHROPIC_BASE_URL="https://copa.codyssey.kr"
+$env:ANTHROPIC_MODEL="claude-sonnet-4"
 python main.py commit
 ```
 
