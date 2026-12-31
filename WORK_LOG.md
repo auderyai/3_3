@@ -271,3 +271,53 @@ claude-sonnet-4
 명령어: 사용자 환경변수 연결 후 python main.py pr
 결과 종료 코드: 0
 주의: API Key 값은 출력하거나 기록하지 않음
+
+## 2026-12-31 20:44:02 - Anthropic 지원 변경 로컬 커밋
+
+명령어: git --git-dir=.git-data --work-tree=. add ai_client.py main.py prompts.py validator.py README.md DEMO.md WORK_LOG.md
+명령어: git --git-dir=.git-data --work-tree=. commit -m 'feat: support Anthropic Messages API'
+1dc6e94 feat: support Anthropic Messages API
+4c79f26 docs: record project progress
+ca80498 chore: merge initial GitHub repository
+
+## 2026-12-31 20:54:53 - 제출용 보고서 작성 및 검증
+
+명령어: git --git-dir=.git-data --work-tree=. diff --check
+결과: 실행 완료
+
+명령어: REPORT.md 줄 수 확인
+
+명령어: git --git-dir=.git-data --work-tree=. diff --check
+
+
+명령어: (Get-Content -LiteralPath REPORT.md -Encoding UTF8 | Measure-Object -Line).Lines
+199
+
+명령어: rg -n "^#|^##|^###" REPORT.md
+1:# AI Git Generator 구현 보고서
+3:## 1. 과제 개요
+23:## 2. 최종 결과물
+39:## 3. 구현 기능
+41:### 3.1 Git 변경 사항 수집
+50:### 3.2 Anthropic Messages API 연동
+79:### 3.3 커밋 메시지 생성
+114:### 3.4 PR 제목/본문 생성
+125:## Why
+128:## What
+131:## How to Test
+146:### 3.5 safe mode
+162:## 4. 실행 및 검증 결과
+164:### 4.1 Python 문법 검사
+172:### 4.2 API Key 미설정 처리
+180:### 4.3 실제 Anthropic API 호출
+192:### 4.4 API 오류 처리
+203:## 5. 사용 방법
+205:### 환경변수 설정
+213:### 커밋 메시지 생성
+219:### PR 초안 생성
+225:### 모델 및 출력 토큰 변경
+231:## 6. 보안 및 운영 고려사항
+241:## 7. 과제 요구사항 대응표
+260:## 8. 제한사항 및 제출 전 남은 작업
+278:## 9. 결론
+
