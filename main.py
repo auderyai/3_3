@@ -1,7 +1,7 @@
 """AI Git Generator - CLI entry point.
 
-This first version collects Git changes and can optionally ask an
-OpenAI-compatible chat-completions API to draft a commit message or PR.
+This version collects Git changes and asks an Anthropic Messages API
+endpoint to draft a commit message or PR.
 """
 
 from __future__ import annotations

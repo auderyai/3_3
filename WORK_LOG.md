@@ -328,3 +328,9 @@ ca80498 chore: merge initial GitHub repository
 종료 코드: 0
 원격: https://github.com/auderyai/3_3
 브랜치: main
+
+## 2026-12-31 21:45:10 - Python 코드 상세 해설 작성
+
+생성 파일: CODE_GUIDE.md
+검증 명령어: python -m py_compile main.py git_utils.py ai_client.py prompts.py validator.py safety.py
+종료 코드: 0
